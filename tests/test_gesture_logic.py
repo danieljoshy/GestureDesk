@@ -117,27 +117,27 @@ class TestGestureDeskLogic(unittest.TestCase):
         self.assertEqual(gesture, 'screenshot')
 
     def test_classify_volume_pinch(self):
-        # Finger states: Thumb open(ish), Index open(ish), Middle/Ring/Pinky extended = True
+        # Finger states: Middle/Ring/Pinky extended selects Volume mode.
         states = [False, False, True, True, True]
         
-        # Landmark locations: Thumb Tip (4) and Index Tip (8) close together
+        # Landmark distance no longer decides whether the continuous gesture exists.
         lm_list = [[i, 0, 0] for i in range(21)]
         lm_list[4] = [4, 100, 100] # Thumb Tip
-        lm_list[8] = [8, 110, 105] # Index Tip (Distance = sqrt(100+25) = 11.1 pixels < 42)
-        lm_list[12] = [12, 100, 200] # Middle Tip (Distance to thumb = 100 pixels > 42)
+        lm_list[8] = [8, 300, 100] # Index Tip far from thumb
+        lm_list[12] = [12, 100, 200] # Middle Tip
         
         gesture = classify_gesture(lm_list, states)
         self.assertEqual(gesture, 'volume_pinch')
 
     def test_classify_brightness_pinch(self):
-        # Finger states: Index, Ring, Pinky extended = True
+        # Finger states: Index, Ring, Pinky extended selects Brightness mode.
         states = [False, True, False, True, True]
         
-        # Landmark locations: Thumb Tip (4) and Middle Tip (12) close together
+        # Landmark distance no longer decides whether the continuous gesture exists.
         lm_list = [[i, 0, 0] for i in range(21)]
         lm_list[4] = [4, 100, 100] # Thumb Tip
-        lm_list[8] = [8, 100, 200] # Index Tip (Distance to thumb = 100)
-        lm_list[12] = [12, 110, 105] # Middle Tip (Distance to thumb = 11.1 < 42)
+        lm_list[8] = [8, 100, 200] # Index Tip
+        lm_list[12] = [12, 300, 100] # Middle Tip far from thumb
         
         gesture = classify_gesture(lm_list, states)
         self.assertEqual(gesture, 'brightness_pinch')
