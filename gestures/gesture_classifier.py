@@ -4,8 +4,8 @@ def classify_gesture(lm_list: list, finger_states: list) -> str:
     Assumes finger_states is [Thumb, Index, Middle, Ring, Pinky] from finger_counter.
     
     Gestures:
-      - 'volume_pinch': Middle, Ring, and Pinky open.
-      - 'brightness_pinch': Index, Ring, and Pinky open.
+      - 'volume_pinch': Index closed, Middle, Ring, and Pinky open.
+      - 'brightness_pinch': Middle closed, Index, Ring, and Pinky open.
       - 'play_pause': Thumbs Up (Thumb open, others closed).
       - 'screenshot': Peace Sign (Index and Middle open, Ring and Pinky closed).
       
@@ -31,15 +31,15 @@ def classify_gesture(lm_list: list, finger_states: list) -> str:
         return 'screenshot'
 
     # 3. Volume Pinch (Thumb + Index)
-    # Middle, Ring, and Pinky select volume mode. app.py maps the live
-    # Thumb-to-Index distance to the actual volume value.
-    if finger_states[2] and finger_states[3] and finger_states[4]:
+    # Index closed with Middle, Ring, and Pinky open selects volume mode.
+    # app.py maps the live Thumb-to-Index distance to the actual volume value.
+    if not finger_states[1] and finger_states[2] and finger_states[3] and finger_states[4]:
         return 'volume_pinch'
 
     # 4. Brightness Pinch (Thumb + Middle)
-    # Index, Ring, and Pinky select brightness mode. app.py maps the live
-    # Thumb-to-Middle distance to the actual brightness value.
-    if finger_states[1] and finger_states[3] and finger_states[4]:
+    # Middle closed with Index, Ring, and Pinky open selects brightness mode.
+    # app.py maps the live Thumb-to-Middle distance to the actual brightness value.
+    if finger_states[1] and not finger_states[2] and finger_states[3] and finger_states[4]:
         return 'brightness_pinch'
 
     return 'none'

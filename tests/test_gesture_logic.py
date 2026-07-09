@@ -142,5 +142,12 @@ class TestGestureDeskLogic(unittest.TestCase):
         gesture = classify_gesture(lm_list, states)
         self.assertEqual(gesture, 'brightness_pinch')
 
+    def test_classify_open_hand_as_none(self):
+        states = [True, True, True, True, True]
+        lm_list = [[i, 0, 0] for i in range(21)]
+
+        gesture = classify_gesture(lm_list, states)
+        self.assertEqual(gesture, 'none')
+
 if __name__ == '__main__':
     unittest.main()
