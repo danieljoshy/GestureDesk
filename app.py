@@ -46,6 +46,9 @@ from utils.math_utils import calculate_distance, map_value
 
 
 def main():
+    window_name = "GestureDesk Controller"
+    fullscreen = False
+
     # Initialize detector and helper utilities
     detector = HandDetector()
     fps_calc = FPSCalculator()
@@ -62,6 +65,10 @@ def main():
     cap = cv2.VideoCapture(settings.WEBCAM_INDEX)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, settings.FRAME_WIDTH)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, settings.FRAME_HEIGHT)
+
+    # Create a resizable display window and start at the configured camera size.
+    cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
+    cv2.resizeWindow(window_name, settings.FRAME_WIDTH, settings.FRAME_HEIGHT)
     
     # Read active system initial volume and brightness for UI state
     curr_vol = get_volume()
@@ -70,6 +77,7 @@ def main():
     print("\n==============================================")
     print("   GestureDesk Controller active and running  ")
     print("   -> Focus the OpenCV Window                ")
+    print("   -> Press 'f' to toggle fullscreen         ")
     print("   -> Press 'q' to release camera and exit   ")
     print("==============================================\n")
     
@@ -150,11 +158,16 @@ def main():
         )
         
         # Show graphic output framework
-        cv2.imshow("GestureDesk Controller", img)
+        cv2.imshow(window_name, img)
         
         # Loop delay check for exit action key
-        if cv2.waitKey(1) & 0xFF == ord('q'):
+        key = cv2.waitKey(1) & 0xFF
+        if key == ord('q'):
             break
+        if key == ord('f'):
+            fullscreen = not fullscreen
+            property_value = cv2.WINDOW_FULLSCREEN if fullscreen else cv2.WINDOW_NORMAL
+            cv2.setWindowProperty(window_name, cv2.WND_PROP_FULLSCREEN, property_value)
             
     # Cleanup camera resource bindings and close windows
     cap.release()
