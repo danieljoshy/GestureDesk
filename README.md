@@ -11,7 +11,7 @@ A real-time gesture-based Windows desktop controller built with Python, OpenCV, 
 | 🤏 Thumb + Index Pinch | Adjust system **Volume** |
 | 🤏 Thumb + Middle Pinch | Adjust screen **Brightness** |
 | 👍 Thumbs Up | **Play / Pause** media (2s cooldown) |
-| ✌️ Peace Sign | **Capture Screenshot** (3s cooldown) |
+| ✌️ Peace Sign | **Capture Screenshot** (5s cooldown) |
 
 - Works with **either hand** — no left/right hand detection required
 - Live FPS counter and gesture HUD overlay

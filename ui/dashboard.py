@@ -9,7 +9,7 @@ def draw_info_panel(img, volume_level: float, brightness_level: float,
     h, w, _ = img.shape
     
     # Define box coordinates
-    box_w, box_h = 240, 110
+    box_w, box_h = 1280, 720
     x1, y1 = w - box_w - 15, h - box_h - 15
     x2, y2 = w - 15, h - 15
 
